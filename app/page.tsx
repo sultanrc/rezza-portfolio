@@ -1,21 +1,35 @@
-import Background from "./components/Background";
-import Contact from "./components/Contact";
-import Experience from "./components/Experience";
-import Footer from "./components/Footer";
-import Hero from "./components/Hero";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
+import {getPortfolioData} from '@/sanity/lib/data'
 
-export default function Home() {
+import Background from './components/Background'
+import Contact from './components/Contact'
+import Experience from './components/Experience'
+import Footer from './components/Footer'
+import Hero from './components/Hero'
+import Projects from './components/Projects'
+import Skills from './components/Skills'
+
+export default async function Home() {
+  const {profile, skills, experiences, projects} = await getPortfolioData()
+
   return (
     <main>
-      <Hero />
+      <Hero
+        greeting={profile.greeting}
+        name={profile.name}
+        headline={profile.headline}
+        email={profile.email}
+      />
       <Background />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Contact />
+      <Skills skills={skills} />
+      <Experience experiences={experiences} resumeUrl={profile.resumeUrl} />
+      <Projects projects={projects} />
+      <Contact
+        title={profile.contactTitle}
+        description={profile.contactDescription}
+        buttonText={profile.contactButtonText}
+        email={profile.email}
+      />
       <Footer />
     </main>
-  );
+  )
 }

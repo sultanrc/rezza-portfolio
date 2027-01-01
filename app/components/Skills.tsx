@@ -1,8 +1,13 @@
 "use client";
 import { motion } from "framer-motion";
 
-import { skills } from "../data/skills";
-export default function Skills() {
+import type { SkillGroup } from "@/sanity/lib/data";
+
+interface SkillsProps {
+  skills: SkillGroup[];
+}
+
+export default function Skills({ skills }: SkillsProps) {
   return (
     <section className="mx-auto grid max-w-4xl grid-cols-1 gap-8 px-10 md:px-6 py-12 md:grid-cols-4 md:gap-16 md:py-20">
       {/* Section title */}
@@ -26,7 +31,7 @@ export default function Skills() {
         transition={{ duration: 0.6, delay: 0.7 }}
       >
         {skills.map((skill) => (
-          <div key={skill.category} className="flex flex-col gap-1 w-60">
+          <div key={skill.id} className="flex flex-col gap-1 w-60">
             <h2 className="mb-1 text-md font-bold">{skill.category}</h2>
             {skill.items.map((item) => (
               <span

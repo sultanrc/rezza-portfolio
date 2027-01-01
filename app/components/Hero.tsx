@@ -2,10 +2,8 @@
 import { motion, type Variants } from "motion/react";
 import DarkModeButton from "./DarkModeButton";
 
-const text = "Hello";
 const CHAR_DELAY = 0.12; // jeda antar huruf
 const START_DELAY = 0.3; // jeda sebelum mulai mengetik
-const typingEnd = START_DELAY + text.length * CHAR_DELAY;
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -55,12 +53,17 @@ function Word({ children }: { children: React.ReactNode }) {
   );
 }
 
-const rest =
-  "Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi.".split(
-    " ",
-  );
+interface HeroProps {
+  greeting: string;
+  name: string;
+  headline: string;
+  email: string;
+}
 
-export default function Hero() {
+export default function Hero({ greeting, name, headline, email }: HeroProps) {
+  const typingEnd = START_DELAY + greeting.length * CHAR_DELAY;
+  const rest = headline.split(/\s+/).filter(Boolean);
+
   return (
     <section
       id="about"
@@ -72,7 +75,7 @@ export default function Hero() {
 
       <div className="mx-auto max-w-6xl flex flex-col gap-40 mt-20 sm:gap-12 md:mt-28 md:gap-16 lg:mt-32">
         <h2 className="text-4xl font-bold flex items-center">
-          {text.split("").map((letter, index) => (
+          {greeting.split("").map((letter, index) => (
             <motion.span
               key={index}
               initial={{ opacity: 0, y: 6, filter: "blur(4px)" }}
@@ -127,7 +130,7 @@ export default function Hero() {
         >
           <Word>I’m</Word>
           <Word>
-            <span className="font-bold">Rezza</span>,
+            <span className="font-bold">{name}</span>,
           </Word>
           {rest.map((w, i) => (
             <Word key={i}>{w}</Word>
@@ -148,7 +151,7 @@ export default function Hero() {
           </motion.span>{" "}
           <motion.a
             variants={fadeUp}
-            href="mailto:rezzahanafiah@gmail.com"
+            href={`mailto:${email}`}
             className="relative inline-block font-medium text-gray-900
       after:absolute after:bottom-0 after:left-0 after:h-0.75 after:w-full
       after:bg-blue-600 after:transition-all after:duration-300
@@ -158,7 +161,7 @@ export default function Hero() {
       before:content-['']
       hover:before:h-full hover:text-white dark:text-gray-100"
           >
-            <span className="relative z-10">rezzahanafiah@gmail.com</span>
+            <span className="relative z-10">{email}</span>
           </motion.a>
         </motion.p>
       </div>

@@ -29,9 +29,19 @@ const fadeUp: Variants = {
   },
 };
 
-const title = "Your Next Project Starts with a Conversation";
+interface ContactProps {
+  title: string;
+  description: string;
+  buttonText: string;
+  email: string;
+}
 
-export default function Contact() {
+export default function Contact({
+  title,
+  description,
+  buttonText,
+  email,
+}: ContactProps) {
   return (
     <motion.section
       id="contact"
@@ -64,20 +74,17 @@ export default function Contact() {
         variants={fadeUp}
         className="mx-10 md:mx-20 text-center text-sm lg:text-md leading-relaxed text-gray-500 dark:text-gray-400"
       >
-        Looking for someone with hands-on engineering experience and a
-        commitment to quality? Let’s connect and explore what we can accomplish
-        together. Feel free to click the button below to get in touch with me
-        via email.
+        {description}
       </motion.p>
 
       <motion.a
-        href="mailto:rezzahanafiah@gmail.com"
+        href={`mailto:${email}`}
         variants={fadeUp}
         whileHover={{ y: -3 }}
         whileTap={{ scale: 0.97 }}
         className="group mx-auto inline-flex items-center gap-2 rounded-lg border border-blue-600 bg-white px-6 py-3 text-sm font-mono font-semibold text-blue-600 transition-colors duration-300 hover:bg-blue-600 hover:text-white dark:border-blue-400 dark:bg-transparent dark:text-blue-400 dark:hover:bg-blue-500 dark:hover:text-white"
       >
-        Get in Touch
+        {buttonText}
         <span
           aria-hidden="true"
           className="transition-transform duration-300 group-hover:translate-x-1"

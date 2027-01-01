@@ -1,6 +1,6 @@
 "use client";
 import { motion, type Variants } from "motion/react";
-import { projects } from "../data/projects";
+import type { ProjectItem } from "@/sanity/lib/data";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -32,7 +32,11 @@ const fadeUp: Variants = {
   },
 };
 
-export default function Projects() {
+interface ProjectsProps {
+  projects: ProjectItem[];
+}
+
+export default function Projects({ projects }: ProjectsProps) {
   return (
     <section className="mx-auto grid max-w-4xl grid-cols-1 gap-8 px-10 md:px-6 py-12 md:grid-cols-4 md:gap-16 md:py-20">
       {/* Section title */}
@@ -68,7 +72,7 @@ export default function Projects() {
                 variants={image}
                 whileHover={{ scale: 1.05 }}
                 src={project.image}
-                alt={project.title}
+                alt={project.imageAlt || project.title}
                 className="h-full w-full object-cover"
               />
             </motion.div>
@@ -93,7 +97,17 @@ export default function Projects() {
 
               <motion.a
                 variants={fadeUp}
-                href="#"
+                href={project.detailsUrl || "#"}
+                target={
+                  project.detailsUrl && /^https?:\/\//.test(project.detailsUrl)
+                    ? "_blank"
+                    : undefined
+                }
+                rel={
+                  project.detailsUrl && /^https?:\/\//.test(project.detailsUrl)
+                    ? "noopener noreferrer"
+                    : undefined
+                }
                 className="group inline-flex w-fit items-center gap-2 rounded-md border border-blue-600 bg-white px-3 py-1 text-[10px] font-mono font-semibold text-blue-600 transition-colors duration-300 hover:bg-blue-600 hover:text-white dark:border-blue-400 dark:bg-transparent dark:text-blue-400 dark:hover:bg-blue-500 dark:hover:text-white"
               >
                 Details

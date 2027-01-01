@@ -1,8 +1,13 @@
 "use client";
 import { motion } from "framer-motion";
-import { experiences } from "../data/experience";
+import type { ExperienceItem } from "@/sanity/lib/data";
 
-export default function Experience() {
+interface ExperienceProps {
+  experiences: ExperienceItem[];
+  resumeUrl?: string | null;
+}
+
+export default function Experience({ experiences, resumeUrl }: ExperienceProps) {
   return (
     <section className="mx-auto grid max-w-4xl grid-cols-1 gap-8 px-10 md:px-6 py-12 md:grid-cols-4 md:gap-16 md:py-20">
       {/* Section title */}
@@ -27,7 +32,7 @@ export default function Experience() {
         transition={{ duration: 0.6, delay: 0.7 }}
       >
         {experiences.map((experience) => (
-          <div key={`${experience.company}-${experience.period}`}>
+          <div key={experience.id}>
             <div className="flex flex-col gap-1 md:flex-row md:justify-between md:gap-4">
               <h3 className="text-sm font-bold">{experience.company}</h3>
 
@@ -41,14 +46,28 @@ export default function Experience() {
             </p>
           </div>
         ))}
-        <a
-          href="mailto:rezzahanafiah@gmail.com"
-          className="mr-auto mt-4 inline-flex items-center gap-2 rounded-lg border border-blue-600 bg-white px-6 py-3 text-sm font-mono font-semibold text-blue-600 transition-colors duration-300 hover:bg-blue-600 hover:text-white dark:border-blue-400 dark:bg-transparent dark:text-blue-400 dark:hover:bg-blue-500 dark:hover:text-white"
-        >
-          CV/Resume
-          <span aria-hidden="true">🗒️</span>
-          <span aria-hidden="true">→</span>
-        </a>
+        {resumeUrl ? (
+          <a
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mr-auto mt-4 inline-flex items-center gap-2 rounded-lg border border-blue-600 bg-white px-6 py-3 text-sm font-mono font-semibold text-blue-600 transition-colors duration-300 hover:bg-blue-600 hover:text-white dark:border-blue-400 dark:bg-transparent dark:text-blue-400 dark:hover:bg-blue-500 dark:hover:text-white"
+          >
+            CV/Resume
+            <span aria-hidden="true">🗒️</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ) : (
+          <span
+            aria-disabled="true"
+            title="CV/Resume PDF belum diunggah di Sanity Studio"
+            className="mr-auto mt-4 inline-flex cursor-not-allowed items-center gap-2 rounded-lg border border-blue-600/50 bg-white px-6 py-3 text-sm font-mono font-semibold text-blue-600/50 dark:border-blue-400/50 dark:bg-transparent dark:text-blue-400/50"
+          >
+            CV/Resume
+            <span aria-hidden="true">🗒️</span>
+            <span aria-hidden="true">→</span>
+          </span>
+        )}
       </motion.div>
     </section>
   );
